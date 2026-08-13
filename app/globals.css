@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------- */
+/* Design tokens — Continuum Home Care                                    */
+/* Blue + green editorial palette, light-only (Healthcare guardrail: no   */
+/* dark-mode default). Blue and green are kept as two genuinely separate  */
+/* hues (navy accent vs. pine green), not blended into one teal — see     */
+/* DESIGN.md and .awwwards-seed-log.md Step 3 for the full rationale.     */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* 60 — base surfaces: neutral warm-white paper, NOT green- or blue-tinted,
+     so the blue and green accents both read clearly against it */
+  --bg: #f6f5f1;
+  --bg-panel: #ece9e1;
+  --bg-panel-2: #e1dcd0;
+
+  /* text — neutral ink, not hue-tinted. --text-faint darkened from an earlier
+     #82898F (3.25:1 on --bg, failed WCAG AA for small text) to this value —
+     5.75:1 on --bg / 5.17:1 on --bg-panel, verified during the Stage 0 audit. */
+  --text: #1c1f22;
+  --text-muted: #4b5157;
+  --text-faint: #5b6167;
+
+  /* 10 — accent (CTA / interactive): a real deep navy blue, not blue-green */
+  --accent: #1b3a6b;
+  --accent-hover: #14294f;
+  --accent-contrast: #f7f9fc;
+
+  /* secondary accent: a real forest/pine green, kept a distinct hue family
+     from the navy accent above — used for the nurse tier and confirmation-
+     style moments, never blended toward teal */
+  --accent-green: #1f5c3e;
+  --accent-green-hover: #17462f;
+
+  /* functional tier colours — used only on tier badges/tags, never
+     decoratively. Deliberately NOT all blue/green: attendant gets a muted
+     warm amber (distinct from both accents), nurse gets the pine green,
+     critical gets a near-black neutral ink — so no two tiers share a hue
+     family, and none of the three duplicate the primary navy accent.
+     --tier-attendant darkened from an earlier #9C7A4A (3.76:1 with white tag
+     text, failed WCAG AA) to this value — 5.59:1, verified during the
+     Stage 0 audit. */
+  --tier-attendant: #7d5f37;
+  --tier-nurse: #1f5c3e;
+  --tier-critical: #1c2226;
+
+  /* structure */
+  --line: rgba(28, 31, 34, 0.1);
+  --line-strong: rgba(28, 31, 34, 0.18);
+
+  /* CTA finale / footer — contrast flip, deep neutral ink, not cold black */
+  --bg-inverse: #12181d;
+  --text-inverse: #f2f1ec;
+  --text-inverse-muted: #a8acae;
+
+  /* easing tokens (motion-craft.md §5) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --radius-card: 14px;
+  --radius-tag: 999px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-panel: var(--bg-panel);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-jost);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll; avoid double-smoothing */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 600;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+:root {
+  caret-color: var(--accent);
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.container-wide {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .container-wide {
+    padding-inline: 48px;
+  }
+}
+
+.container-main {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (min-width: 768px) {
+  .container-main {
+    padding-inline: 48px;
+  }
+}
+
+.container-prose {
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.measure-healthcare {
+  max-width: 55ch;
+}
+
+.section-heading-space {
+  padding-block: clamp(48px, 8vw, 100px);
+}
+
+/* Fluid type scale — Major Third, healthcare/enterprise register */
+:root {
+  --text-hero: clamp(2.75rem, 1.6rem + 4.6vw, 6.5rem);
+  --text-display-2: clamp(2.1rem, 1.5rem + 2.4vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 1.45rem + 1.2vw, 2.6rem);
+  --text-h3: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-lead: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+}
+
+.text-hero {
+  font-size: var(--text-hero);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.text-display-2 {
+  font-size: var(--text-display-2);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.text-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+.text-eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Scroll-reveal — CSS + IntersectionObserver, safe without JS (non-negotiables #1) */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+.reveal[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal[data-reveal="in"] {
+    transition: none;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 14px 26px;
+  font-family: var(--font-jost), sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  min-height: 44px;
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 1px 2px rgba(28, 31, 34, 0.08);
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--line-strong);
+}
+.btn-secondary:hover {
+  background: var(--bg-panel);
+}
+.btn-on-dark {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.btn-on-dark:hover {
+  background: var(--accent-hover);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-tag);
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent-contrast);
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  border: none;
+}
+
+.rule-accent {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 24px;
+}
+
+img {
+  outline: 1px solid oklch(0 0 0 / 0.08);
+  outline-offset: -1px;
+}
+
+/* Consistent photography treatment — every real photo on the site (see lib/media.ts
+   and DESIGN.md) gets this exact filter, nothing per-image. A light, warm-neutral
+   grade: gently desaturated so mixed source photography reads as one set, a touch
+   of extra contrast so it holds up against the site's flat colour panels. Not a
+   duotone/colour-wash — this is a healthcare-credible register, not a stylised one. */
+.care-photo {
+  filter: grayscale(18%) contrast(1.05) brightness(0.99) saturate(0.92);
+}
